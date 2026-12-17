@@ -409,7 +409,7 @@ const say=t=>$('gmsg').textContent=t;
 
 function current(){
   const map=new Map(),add=(list,p)=>list.forEach(x=>{x._k=x._k||p+':'+uid();map.set(x._k,JSON.stringify(x))});
-  add(memories,'m');add(extra.growth,'g');add(extra.family,'f');
+  add(memories,'m');add(extra.growth,'g');add(extra.social||[],'c');add(extra.family,'f');
   if(admin){
     const s={name:$('name').value,birth:$('birth').value,letter:$('letter').value,10:extra.sealed[10]||'',18:extra.sealed[18]||''};
     for(const k in s)map.set('s:'+k,JSON.stringify(s[k]));
@@ -440,7 +440,7 @@ async function load(){
   await chain;
   const res=await call('list',code);
   admin=res.role==='admin';
-  const mem=[],ex={growth:[],family:[],sealed:{}};let n=0;
+  const mem=[],ex={growth:[],family:[],social:[],sealed:{}};let n=0;
   for(const [k,json] of res.rows){
     const v=JSON.parse(json);
     if(k.startsWith('s:')){
@@ -453,7 +453,7 @@ async function load(){
       say('بنحمّل الملف رقم '+(++n));
       try{const d=await call('file',code,v[f].slice(6));refs.set(d,v[f]);v[f]=d}catch(e){}
     }
-    ({m:mem,g:ex.growth,f:ex.family})[k[0]].push(v);
+    ({m:mem,g:ex.growth,f:ex.family,c:ex.social,h:ex.social})[k[0]].push(v);
   }
   memories=mem;extra=ex;
   $('ctitle').textContent=$('name').value;
@@ -484,6 +484,46 @@ $('gold').onchange=async()=>{
     $('birth').value=$('birth').value||doc.getElementById('birth').getAttribute('value')||'';
     render();
   }catch(e){say('الملف ده مش ألبوم')}
+};
+})();
+</script>
+<style>
+.social{margin-top:10px;border-top:1px dashed #c9a24a;padding-top:8px;font-size:.9rem}
+.social button{padding:6px 14px;margin:2px 0;background:#f3e3c3;color:var(--ink)}
+.social input{width:100%;margin-top:6px;padding:8px;border:1px solid #d9c08a;border-radius:8px;font-size:16px;background:#fff;color:var(--ink)}
+.social p{margin-top:4px}
+</style>
+<script>
+(()=>{
+const id=p=>p+':'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let me='';try{me=localStorage.getItem('rayanName')||''}catch(e){}
+const prev=render;
+render=function(){
+  prev();
+  extra.social=extra.social||[];
+  [...$('grid').querySelectorAll('.card')].forEach((card,i)=>{
+    const m=memories[i];m._k=m._k||id('m');
+    const box=el('div','',card);box.className='social';
+    const mine=extra.social.filter(x=>x.m===m._k);
+    const hearts=mine.filter(x=>x._k[0]==='h');
+    const hb=el('button','❤ '+hearts.length,box);
+    if(hearts.length)el('p',hearts.map(x=>x.n).join('، '),box);
+    mine.filter(x=>x._k[0]==='c').forEach(x=>{
+      const p=el('p','',box);el('b',x.n+': ',p);p.append(x.t);
+      remover(box,extra.social,x);
+    });
+    const name=el('input','',box);name.placeholder='اسمك';name.value=me;name.maxLength=30;
+    const text=el('input','',box);text.placeholder='اكتب كلمة لريان';text.maxLength=300;
+    const send=el('button','ابعت',box);
+    const who=()=>{
+      const n=name.value.trim();
+      if(!n){name.placeholder='اكتب اسمك الأول';name.focus();return ''}
+      me=n;try{localStorage.setItem('rayanName',n)}catch(e){}
+      return n;
+    };
+    hb.onclick=()=>{const n=who();if(!n||hearts.some(x=>x.n===n))return;extra.social.push({_k:id('h'),m:m._k,n});touch()};
+    send.onclick=()=>{const n=who(),t=text.value.trim();if(!n||!t)return;extra.social.push({_k:id('c'),m:m._k,n,t});touch()};
+  });
 };
 })();
 </script>
