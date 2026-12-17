@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حكاية ريان</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#14193a;--deep:#0c1029;--moon:#ffd88a;--paper:#fffaf0;--ink:#2b2545;--rose:#ff9e9e;--sky:#9fd8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,Tahoma,sans-serif;background:linear-gradient(var(--deep),var(--night) 40%,#3a2d5f);color:var(--paper);min-height:100vh;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,var(--moon),transparent),radial-gradient(1.5px 1.5px at 160px 60px,#fff,transparent);background-size:200px 180px;animation:tw 4s ease-in-out infinite alternate}
+body::after{background-size:310px 270px;animation-delay:2s}
+@keyframes tw{from{opacity:.15}to{opacity:.7}}
+header,main,footer{position:relative;z-index:1}
+header{text-align:center;padding:60px 20px 30px}
+.moon{width:110px;height:110px;margin:0 auto 24px;border-radius:50%;box-shadow:-26px 14px 0 0 var(--moon);transform:translate(20px,-10px);filter:drop-shadow(0 0 22px #ffd88a99)}
+input,textarea,button{font:inherit}
+#name{font-family:'Aref Ruqaa',serif;font-size:clamp(2.2rem,8vw,4.8rem);font-weight:700;color:var(--moon);background:none;border:0;border-bottom:2px dashed transparent;text-align:center;width:100%;max-width:900px}
+#name:hover,#name:focus{border-color:#ffd88a66;outline:0}
+header p{font-size:1.15rem;opacity:.85;margin:6px 0 24px}
+button{cursor:pointer;border:0;border-radius:40px;padding:12px 26px;font-weight:700;margin:5px}
+button:focus-visible,.card img:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.gold{background:var(--moon);color:var(--ink)}
+.ghost{background:transparent;color:var(--paper);border:1.5px solid #fff6}
+form{display:none;max-width:480px;margin:24px auto 0;background:var(--paper);color:var(--ink);padding:24px;border-radius:18px;text-align:right}
+form.open{display:block}
+form label{display:block;font-weight:700;margin-bottom:12px}
+form input,form textarea{display:block;width:100%;margin-top:6px;padding:10px;border:1.5px solid #d8cdea;border-radius:10px;background:#fff;color:var(--ink)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:56px 34px;max-width:1100px;margin:30px auto;padding:20px 24px}
+.card{background:var(--paper);color:var(--ink);padding:14px 14px 18px;border-radius:4px;box-shadow:0 18px 40px #0007;position:relative;transform:rotate(-2.2deg);transition:transform .35s;align-self:start}
+.card:nth-child(even){transform:rotate(2deg)}
+.card:hover,.card:focus-within{transform:rotate(0) scale(1.04);z-index:2}
+.card::before{content:"";position:absolute;top:-13px;left:50%;width:100px;height:28px;margin-left:-50px;background:#ff9e9ecc;transform:rotate(-3deg)}
+.card:nth-child(3n)::before{background:#9fd8ffcc}
+.card:nth-child(3n+1)::before{background:#ffd88acc}
+.card img{display:block;width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in}
+.card h2{font-family:'Aref Ruqaa',serif;font-size:1.5rem;margin-top:12px}
+.card time{font-size:.85rem;color:#7a6c9c}
+.card p{margin-top:6px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.del{background:none;color:#a0455a;padding:4px 0;margin:8px 0 0;font-size:.85rem}
+.empty{grid-column:1/-1;text-align:center;font-size:1.2rem;line-height:2;opacity:.8}
+dialog{margin:auto;border:0;background:none;max-width:94vw;max-height:94vh}
+dialog img{display:block;max-width:92vw;max-height:88vh;border:10px solid var(--paper);border-radius:6px}
+dialog::backdrop{background:#060818ee}
+footer{text-align:center;padding:40px 20px;font-family:'Aref Ruqaa',serif;font-size:1.3rem;color:var(--moon)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="moon"></div>
+  <input id="name" aria-label="عنوان الألبوم" value="حكاية ريان">
+  <p>كل ضحكة وكل خطوة أولى، محفوظة لك لحد ما تكبر</p>
+  <button class="gold" id="add">أضف ذكرى</button>
+  <button class="ghost" id="save">احفظ الألبوم</button>
+  <form id="form">
+    <label>الصورة<input type="file" id="photo" accept="image/*" required></label>
+    <label>عنوان الذكرى<input id="title" placeholder="أول مرة مشيت فيها" required></label>
+    <label>التاريخ<input type="date" id="date" required></label>
+    <label>احكيله اللي حصل<textarea id="story" rows="3"></textarea></label>
+    <button class="gold" id="submit">ضيفها للألبوم</button>
+  </form>
+</header>
+<main id="grid"></main>
+<footer>بحبك يا ريان أكتر من كل الصور دي</footer>
+<dialog id="box"><img alt=""></dialog>
+<script id="data" type="application/json">[]</script>
+<script>
+const $=id=>document.getElementById(id);
+let memories=JSON.parse($('data').textContent), dirty=false;
+
+function el(tag,text,parent){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+
+function render(){
+  const g=$('grid');g.textContent='';
+  if(!memories.length){el('div','الألبوم لسه فاضي. دوس «أضف ذكرى» وابدأ بأحلى صورة عندك.',g).className='empty';return}
+  memories.sort((a,b)=>a.date.localeCompare(b.date)).forEach((m,i)=>{
+    const c=el('article','',g);c.className='card';
+    const img=el('img','',c);img.src=m.img;img.alt=m.title;img.tabIndex=0;
+    img.onclick=()=>{$('box').querySelector('img').src=m.img;$('box').showModal()};
+    img.onkeydown=e=>{if(e.key==='Enter')img.onclick()};
+    el('h2',m.title,c);
+    el('time',new Date(m.date+'T00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}),c);
+    el('p',m.story,c);
+    const d=el('button','حذف الذكرى',c);d.className='del';
+    d.onclick=()=>{
+      if(d.dataset.sure){memories.splice(i,1);dirty=true;render()}
+      else{d.dataset.sure=1;d.textContent='دوس تاني لتأكيد الحذف'}
+    };
+  });
+}
+
+function shrink(file){
+  return new Promise((ok,fail)=>{
+    const img=new Image(),url=URL.createObjectURL(file);
+    img.onload=()=>{
+      const s=Math.min(1,1600/Math.max(img.width,img.height)),cv=document.createElement('canvas');
+      cv.width=img.width*s;cv.height=img.height*s;
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+      URL.revokeObjectURL(url);ok(cv.toDataURL('image/jpeg',.85));
+    };
+    img.onerror=fail;img.src=url;
+  });
+}
+
+$('add').onclick=()=>$('form').classList.toggle('open');
+$('form').onsubmit=async e=>{
+  e.preventDefault();
+  try{
+    const img=await shrink($('photo').files[0]);
+    memories.push({img,title:$('title').value,date:$('date').value,story:$('story').value});
+    dirty=true;render();$('form').reset();$('form').classList.remove('open');
+  }catch{ $('submit').textContent='الصورة دي مش مدعومة، جرّب JPG أو PNG' }
+};
+$('photo').onchange=()=>$('submit').textContent='ضيفها للألبوم';
+$('name').oninput=()=>{dirty=true;document.title=$('name').value};
+
+$('save').onclick=()=>{
+  $('name').setAttribute('value',$('name').value);
+  const copy=document.documentElement.cloneNode(true);
+  copy.querySelector('#grid').textContent='';
+  copy.querySelector('#form').classList.remove('open');
+  copy.querySelector('#box').removeAttribute('open');
+  copy.querySelector('#box img').removeAttribute('src');
+  copy.querySelector('#data').textContent=JSON.stringify(memories).replace(/</g,'\\u003c');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+copy.outerHTML],{type:'text/html'}));
+  a.download='my-son-album.html';a.click();
+  dirty=false;
+};
+$('box').onclick=()=>$('box').close();
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+render();
+</script>
+</body>
+</html>
