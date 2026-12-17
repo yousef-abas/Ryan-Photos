@@ -381,5 +381,111 @@ $('fadd').onclick=async()=>{
 $('save').addEventListener('click',()=>$('extra').textContent=JSON.stringify(extra).replace(/</g,'\\u003c'),true);
 render();
 </script>
+<style>
+#gbar{margin:0 auto 18px;max-width:520px}
+#gbar input[type=password]{padding:10px;border-radius:10px;border:0}
+body.locked-out .sec,body.locked-out .letter,body.locked-out #grid,body.locked-out header>button,body.locked-out header>label,body.locked-out #form{display:none!important}
+body.member .del,body.member #sealed,body.member header>label.birth,body.member #gimp{display:none!important}
+#save{display:none!important}
+</style>
+<script>
+(()=>{
+const API_URL='https://script.google.com/macros/s/AKfycbylRbrir4oQPikLayB8NWLlJK31cupyosW7hHmL5QoO3Muf9lnuG6hIF3pC9flfYYv_4A/exec'; // لينك Apps Script اللي آخره /exec
+const call=async(fn,...a)=>{
+  if(window.google&&google.script)return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a));
+  const res=await (await fetch(API_URL,{method:'POST',body:JSON.stringify({fn,a})})).json();
+  if(res.error)throw new Error(res.error);
+  return res.ok;
+};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const refs=new Map();
+let code='',admin=false,ready=false,snap=new Map(),chain=Promise.resolve(),waiting=0;
+
+const bar=document.createElement('div');bar.id='gbar';
+bar.innerHTML='<p id="gmsg">اكتب كلمة السر</p><span id="glogin"><input type="password" id="gcode" aria-label="كلمة السر"> <button class="gold" id="genter">دخول</button></span><button class="ghost" id="gre" hidden>تحديث</button><button class="ghost" id="gimp" hidden>انقل من ملف قديم</button><input type="file" id="gold" accept=".html" hidden>';
+(document.querySelector('header')||document.body).prepend(bar);
+document.body.classList.add('locked-out');
+const say=t=>$('gmsg').textContent=t;
+
+function current(){
+  const map=new Map(),add=(list,p)=>list.forEach(x=>{x._k=x._k||p+':'+uid();map.set(x._k,JSON.stringify(x))});
+  add(memories,'m');add(extra.growth,'g');add(extra.family,'f');
+  if(admin){
+    const s={name:$('name').value,birth:$('birth').value,letter:$('letter').value,10:extra.sealed[10]||'',18:extra.sealed[18]||''};
+    for(const k in s)map.set('s:'+k,JSON.stringify(s[k]));
+  }
+  return map;
+}
+function sync(){
+  if(!ready)return;
+  waiting++;
+  chain=chain.then(async()=>{
+    const now=current();
+    for(const [k,v] of now){
+      if(snap.get(k)===v)continue;
+      say('بيتحفظ...');
+      const send=JSON.parse(v);
+      for(const f of ['img','audio','p'])if(send&&refs.has(send[f]))send[f]=refs.get(send[f]);
+      const made=await call('put',code,k,JSON.stringify(send));
+      for(const f in made)refs.set(JSON.parse(v)[f],made[f]);
+      snap.set(k,v);
+    }
+    if(admin)for(const k of [...snap.keys()])if(!now.has(k)){await call('del',code,k);snap.delete(k)}
+    say('كل حاجة محفوظة');if(waiting===1)dirty=false;
+  }).catch(e=>say('متحفظش: '+e.message)).finally(()=>waiting--);
+}
+
+async function load(){
+  ready=false;say('بنحمّل الذكريات...');
+  await chain;
+  const res=await call('list',code);
+  admin=res.role==='admin';
+  const mem=[],ex={growth:[],family:[],sealed:{}};let n=0;
+  for(const [k,json] of res.rows){
+    const v=JSON.parse(json);
+    if(k.startsWith('s:')){
+      const s=k.slice(2);
+      if(s==='10'||s==='18')ex.sealed[s]=v;else $(s).value=v;
+      continue;
+    }
+    for(const f of ['img','audio','p']){
+      if(!v[f]||!v[f].startsWith('drive:'))continue;
+      say('بنحمّل الملف رقم '+(++n));
+      try{const d=await call('file',code,v[f].slice(6));refs.set(d,v[f]);v[f]=d}catch(e){}
+    }
+    ({m:mem,g:ex.growth,f:ex.family})[k[0]].push(v);
+  }
+  memories=mem;extra=ex;
+  $('ctitle').textContent=$('name').value;
+  document.body.classList.remove('locked-out');
+  document.body.classList.toggle('member',!admin);
+  $('name').readOnly=$('letter').readOnly=!admin;
+  $('glogin').hidden=true;$('gre').hidden=$('gimp').hidden=false;
+  render();
+  snap=current();ready=true;dirty=false;say('أهلا بيك');
+}
+
+const base=render;
+render=function(){base();sync()};
+document.addEventListener('change',e=>{if(e.target.id!=='gold')sync()});
+$('genter').onclick=()=>{code=$('gcode').value;load().catch(e=>say(e.message))};
+$('gre').onclick=()=>load().catch(e=>say(e.message));
+$('gimp').onclick=()=>$('gold').click();
+$('gold').onchange=async()=>{
+  const f=$('gold').files[0];if(!f)return;
+  try{
+    const doc=new DOMParser().parseFromString(await f.text(),'text/html');
+    const read=id=>JSON.parse(doc.getElementById(id).textContent);
+    const old=read('extra');
+    memories.push(...read('data'));
+    extra.growth.push(...old.growth);extra.family.push(...old.family);
+    Object.assign(extra.sealed,old.sealed);
+    $('letter').value=$('letter').value||doc.getElementById('letter').textContent;
+    $('birth').value=$('birth').value||doc.getElementById('birth').getAttribute('value')||'';
+    render();
+  }catch(e){say('الملف ده مش ألبوم')}
+};
+})();
+</script>
 </body>
 </html>
