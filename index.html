@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>حكاية ريان</title>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -44,14 +44,103 @@ dialog{margin:auto;border:0;background:none;max-width:94vw;max-height:94vh}
 dialog img{display:block;max-width:92vw;max-height:88vh;border:10px solid var(--paper);border-radius:6px}
 dialog::backdrop{background:#060818ee}
 footer{text-align:center;padding:40px 20px;font-family:'Aref Ruqaa',serif;font-size:1.3rem;color:var(--moon)}
+header label.birth{display:block;margin:0 0 14px}
+header label.birth input,#letter{border-radius:10px;border:1.5px solid #fff5;padding:8px;background:#fff1;color:var(--paper);color-scheme:dark}
+.letter{max-width:640px;margin:40px auto 0;padding:0 20px;text-align:center}
+.letter h2{font-family:'Aref Ruqaa',serif;color:var(--moon);margin-bottom:12px}
+#letter{display:block;width:100%;line-height:2;padding:18px}
+.age{display:inline-block;background:var(--moon);border-radius:20px;padding:1px 10px;margin-inline-start:8px;font-size:.8rem;font-weight:700}
+dialog p{text-align:center;color:var(--paper);font-family:'Aref Ruqaa',serif;font-size:1.4rem;margin-top:8px}
+dialog img{max-height:80vh;margin:auto}
+#cover{position:fixed;inset:0;z-index:9;display:grid;place-items:center;align-content:center;gap:34px;background:radial-gradient(ellipse at 50% 30%,#4a2f7d 0,#1d1745 45%,#0a0c24 100%);perspective:1800px;overflow:hidden;transition:opacity .9s .9s}
+#cover[hidden]{display:none}
+#cover::before,#cover::after{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 30px 40px,#fff,transparent),radial-gradient(1.5px 1.5px at 120px 90px,var(--moon),transparent),radial-gradient(2px 2px at 200px 20px,#fff,transparent),radial-gradient(1px 1px at 70px 140px,#fff,transparent);background-size:240px 180px;animation:tw 3s ease-in-out infinite alternate}
+#cover::after{background-size:360px 290px;animation-delay:1.5s}
+#cover.zoom{opacity:0}
+.book{position:relative;width:min(78vw,350px);aspect-ratio:3/4.1;transform-style:preserve-3d;transition:transform 1.4s ease-in .6s;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 30px 40px #000a) drop-shadow(0 0 40px #ffd88a44)}
+#cover.zoom .book{transform:scale(2.6);animation:none}
+@keyframes float{50%{transform:translateY(-10px) rotateX(2deg)}}
+.pgs{position:absolute;inset:6px 10px 6px 0;border-radius:6px 14px 14px 6px;background:repeating-linear-gradient(90deg,#f6ecd2 0 3px,#e4d4ac 3px 4px);box-shadow:inset 0 0 30px #8a6a2a55}
+.leaf{position:absolute;inset:0;transform-origin:right center;transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.6,.05,.3,1)}
+#cover.go .leaf{transform:rotateY(176deg)}
+#cover.go .book{animation:none}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px 18px 18px 10px}
+#cover button.front{width:100%;margin:0;padding:0;display:block;border:0;color:var(--moon);cursor:pointer;background:radial-gradient(ellipse at 50% 35%,#6b3fa6,#3d2169 55%,#24123f);border-right:16px solid #1b0d33;border-radius:10px 18px 18px 10px;box-shadow:inset 0 0 0 3px #ffd88a,inset 0 0 0 9px #3d2169,inset 0 0 0 11px #ffd88acc,inset 0 0 60px #0008}
+.front svg.orn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.front .inner{position:absolute;inset:11% 12% 12% 14%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.front .inner small{font:400 1.05rem Tajawal,sans-serif;letter-spacing:1px;color:#ffe9b8}
+#ctitle{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:clamp(2.6rem,13vw,4.2rem);line-height:1.25;background:linear-gradient(180deg,#fff6d0 0,#ffd05a 45%,#d9922b 60%,#ffe39a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #7a4a10;filter:drop-shadow(0 3px 0 #5a3408) drop-shadow(0 0 14px #ffd88a99);animation:glow 2.5s ease-in-out infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 3px 0 #5a3408) drop-shadow(0 0 26px #ffe9a8)}}
+.spark{position:absolute;color:#fff3c4;font-size:1.2rem;animation:tw 1.6s ease-in-out infinite alternate;text-shadow:0 0 8px #ffd88a}
+.back{transform:rotateY(180deg);background:linear-gradient(90deg,#e9dcb8,#f8f0da);box-shadow:inset 0 0 40px #8a6a2a66}
+.hint{position:relative;font-family:'Aref Ruqaa',serif;font-size:1.3rem;color:var(--moon);animation:tw 1.6s ease-in-out infinite alternate;transition:opacity .4s}
+#cover.go .hint{opacity:0}
+.sec{max-width:900px;margin:50px auto;padding:0 20px;text-align:center}
+.sec h2,.year{font-family:'Aref Ruqaa',serif;color:var(--moon);margin-bottom:14px}
+.year{grid-column:1/-1;text-align:center;font-size:2rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.sec input,.sec textarea{padding:9px;border-radius:10px;border:1.5px solid #fff5;background:#fff1;color:var(--paper);color-scheme:dark}
+.sec textarea{width:100%;margin-top:10px;line-height:1.9}
+.done{background:var(--moon);color:var(--ink)}
+.note{background:var(--paper);color:var(--ink);border-radius:14px;padding:16px;width:240px}
+.note img{width:80px;height:80px;border-radius:50%;object-fit:cover}
+.card audio{width:100%;margin-top:8px}
+svg text{fill:var(--paper);font-size:13px}
+@media(max-width:640px){
+html{-webkit-text-size-adjust:100%}
+input,textarea{font-size:16px}
+header{padding:34px 14px 18px}
+.moon{width:80px;height:80px;margin-bottom:16px;box-shadow:-18px 10px 0 0 var(--moon);transform:translate(14px,-6px)}
+header p{font-size:1rem;margin-bottom:18px}
+button{min-height:44px;padding:10px 20px}
+form{margin:20px 4px 0;padding:18px}
+#grid{grid-template-columns:1fr;gap:46px 0;padding:14px 20px;margin:16px auto}
+.card{transform:rotate(-1deg)}
+.card:nth-child(even){transform:rotate(1deg)}
+.card:hover,.card:focus-within{transform:none}
+.year{font-size:1.6rem}
+.sec{margin:34px auto;padding:0 16px}
+.sec .row>input:not([type=file]){flex:1 1 130px;min-width:0}
+.sec .row>input[type=file]{flex:1 1 100%}
+.sec .row>button{flex:1 1 100%}
+.note{width:100%}
+.hint{font-size:1.1rem;text-align:center;padding:0 16px}
+#ctitle{font-size:clamp(2.4rem,15vw,3.6rem)}
+footer{font-size:1.1rem;padding:30px 16px}
+}
+@media(hover:none){.card:hover{transform:rotate(-1deg)}.card:nth-child(even):hover{transform:rotate(1deg)}}
+@media print{body{background:#fff;color:#000}body::before,body::after,#cover,button,form,input[type=file],audio,dialog{display:none!important}.card{break-inside:avoid;box-shadow:none;border:1px solid #ccc;transform:none!important}#grid{grid-template-columns:1fr 1fr}.sec textarea,#letter,#name,.sec h2,.year,footer{color:#000}.locked{display:none}svg text{fill:#000}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="cover">
+  <div class="book">
+    <div class="pgs"></div>
+    <div class="leaf">
+      <button id="openBook" class="face front" aria-label="افتح الكتاب">
+        <svg class="orn" viewBox="0 0 300 410" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke="#ffd88a" stroke-width="1.6">
+            <path d="M40 60 Q40 30 70 30 M260 60 Q260 30 230 30 M40 350 Q40 380 70 380 M260 350 Q260 380 230 380"/>
+            <path d="M150 22 q-14 -2 -14 12 q14 8 14 -12 q0 20 14 12 q0 -14 -14 -12z"/>
+            <path d="M80 380 q35 -14 70 0 q35 -14 70 0" />
+          </g>
+          <g fill="#ffd88a"><circle cx="40" cy="62" r="3"/><circle cx="260" cy="62" r="3"/><circle cx="40" cy="348" r="3"/><circle cx="260" cy="348" r="3"/></g>
+        </svg>
+        <span class="spark" style="top:10%;right:16%">✦</span><span class="spark" style="top:20%;left:12%;animation-delay:.5s">✧</span><span class="spark" style="bottom:14%;right:14%;animation-delay:.9s">✧</span><span class="spark" style="bottom:22%;left:16%;animation-delay:.3s">✦</span>
+        <span class="inner"><small>ألف ليلة وليلة</small><span id="ctitle">حكاية ريان</span><small>✦ ✦ ✦</small></span>
+      </button>
+      <div class="face back"></div>
+    </div>
+  </div>
+  <p class="hint">اضغط على الكتاب عشان يتفتح</p>
+</div>
 <header>
   <div class="moon"></div>
   <input id="name" aria-label="عنوان الألبوم" value="حكاية ريان">
   <p>كل ضحكة وكل خطوة أولى، محفوظة لك لحد ما تكبر</p>
+  <label class="birth">تاريخ ميلاد ريان <input type="date" id="birth"></label>
+  <button class="ghost" id="play">شاهد الحكاية</button>
   <button class="gold" id="add">أضف ذكرى</button>
   <button class="ghost" id="save">احفظ الألبوم</button>
   <form id="form">
@@ -59,18 +148,34 @@ footer{text-align:center;padding:40px 20px;font-family:'Aref Ruqaa',serif;font-s
     <label>عنوان الذكرى<input id="title" placeholder="أول مرة مشيت فيها" required></label>
     <label>التاريخ<input type="date" id="date" required></label>
     <label>احكيله اللي حصل<textarea id="story" rows="3"></textarea></label>
+    <label>صوت للذكرى (اختياري)<input type="file" id="sound" accept="audio/*"></label>
+    <button type="button" class="done" id="rec">سجّل بصوتك</button>
     <button class="gold" id="submit">ضيفها للألبوم</button>
   </form>
 </header>
+<section class="sec"><h2>أول مرة</h2><div class="row" id="firsts"></div></section>
 <main id="grid"></main>
+<section class="sec"><h2>ريان بيكبر</h2><div class="row"><input type="date" id="gd" aria-label="تاريخ القياس"><input type="number" id="gh" placeholder="الطول (سم)"><input type="number" step="0.1" id="gw" placeholder="الوزن (كجم)"><button class="gold" id="gadd">سجّل</button></div><div id="chart"></div></section>
+<section class="sec"><h2>رسايل العيلة</h2><div class="row"><input id="fn" placeholder="من مين؟"><input id="ft" placeholder="الكلمة"><input type="file" id="fp" accept="image/*" aria-label="صورة"><button class="gold" id="fadd">ضيف الرسالة</button></div><div class="row" id="family" style="margin-top:20px"></div></section>
+<section class="sec" id="sealed"><h2>رسايل مقفولة</h2></section>
+<section class="letter"><h2>رسالة لريان لما يكبر</h2><textarea id="letter" rows="6" aria-label="رسالة لريان" placeholder="يا ريان، لما تقرا الكلام ده..."></textarea></section>
 <footer>بحبك يا ريان أكتر من كل الصور دي</footer>
-<dialog id="box"><img alt=""></dialog>
+<dialog id="box"><img alt=""><p></p></dialog>
 <script id="data" type="application/json">[]</script>
 <script>
 const $=id=>document.getElementById(id);
-let memories=JSON.parse($('data').textContent), dirty=false;
+let memories=JSON.parse($('data').textContent), dirty=false, editing=null, timer;
 
 function el(tag,text,parent){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+
+function age(d){
+  const b=$('birth').value;if(!b||d<b)return '';
+  const [y1,m1,d1]=b.split('-').map(Number),[y2,m2,d2]=d.split('-').map(Number);
+  const t=(y2-y1)*12+m2-m1-(d2<d1?1:0),y=Math.floor(t/12),m=t%12;
+  if(!t)return 'أول شهر';
+  return 'العمر: '+[y?y+' سنة':'',m?m+' شهر':''].filter(Boolean).join(' و');
+}
+function show(m){const b=$('box');b.querySelector('img').src=m.img;b.querySelector('p').textContent=m.title;if(!b.open)b.showModal()}
 
 function render(){
   const g=$('grid');g.textContent='';
@@ -78,11 +183,18 @@ function render(){
   memories.sort((a,b)=>a.date.localeCompare(b.date)).forEach((m,i)=>{
     const c=el('article','',g);c.className='card';
     const img=el('img','',c);img.src=m.img;img.alt=m.title;img.tabIndex=0;
-    img.onclick=()=>{$('box').querySelector('img').src=m.img;$('box').showModal()};
+    img.onclick=()=>show(m);
     img.onkeydown=e=>{if(e.key==='Enter')img.onclick()};
     el('h2',m.title,c);
     el('time',new Date(m.date+'T00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}),c);
+    if(age(m.date))el('span',age(m.date),c).className='age';
     el('p',m.story,c);
+    const ed=el('button','تعديل',c);ed.className='del';ed.style.marginInlineEnd='16px';
+    ed.onclick=()=>{
+      editing=m;$('title').value=m.title;$('date').value=m.date;$('story').value=m.story;
+      $('photo').required=false;$('submit').textContent='احفظ التعديل';
+      $('form').classList.add('open');$('form').scrollIntoView();
+    };
     const d=el('button','حذف الذكرى',c);d.className='del';
     d.onclick=()=>{
       if(d.dataset.sure){memories.splice(i,1);dirty=true;render()}
@@ -104,25 +216,39 @@ function shrink(file){
   });
 }
 
-$('add').onclick=()=>$('form').classList.toggle('open');
+function reset(){editing=null;pending=null;$('rec').textContent='سجّل بصوتك';$('form').reset();$('photo').required=true;$('submit').textContent='ضيفها للألبوم';$('form').classList.remove('open')}
+$('add').onclick=()=>{const was=$('form').classList.contains('open');reset();if(!was)$('form').classList.add('open')};
 $('form').onsubmit=async e=>{
   e.preventDefault();
   try{
-    const img=await shrink($('photo').files[0]);
-    memories.push({img,title:$('title').value,date:$('date').value,story:$('story').value});
-    dirty=true;render();$('form').reset();$('form').classList.remove('open');
+    const file=$('photo').files[0];
+    const m={img:file?await shrink(file):editing.img,title:$('title').value,date:$('date').value,story:$('story').value,...(pending?{audio:pending}:{})};
+    if(editing)Object.assign(editing,m);else memories.push(m);
+    dirty=true;render();reset();
   }catch{ $('submit').textContent='الصورة دي مش مدعومة، جرّب JPG أو PNG' }
 };
-$('photo').onchange=()=>$('submit').textContent='ضيفها للألبوم';
+$('photo').onchange=()=>$('submit').textContent=editing?'احفظ التعديل':'ضيفها للألبوم';
+$('birth').onchange=()=>{dirty=true;render()};
+$('letter').oninput=()=>dirty=true;
+$('play').onclick=()=>{
+  if(!memories.length){$('play').textContent='ضيف صور الأول';return}
+  $('play').textContent='شاهد الحكاية';
+  let i=0;show(memories[0]);
+  clearInterval(timer);timer=setInterval(()=>show(memories[++i%memories.length]),4000);
+};
+$('box').onclose=()=>clearInterval(timer);
 $('name').oninput=()=>{dirty=true;document.title=$('name').value};
 
 $('save').onclick=()=>{
   $('name').setAttribute('value',$('name').value);
+  $('birth').setAttribute('value',$('birth').value);
+  $('letter').textContent=$('letter').value;
   const copy=document.documentElement.cloneNode(true);
   copy.querySelector('#grid').textContent='';
   copy.querySelector('#form').classList.remove('open');
   copy.querySelector('#box').removeAttribute('open');
   copy.querySelector('#box img').removeAttribute('src');
+  copy.querySelector('#box p').textContent='';
   copy.querySelector('#data').textContent=JSON.stringify(memories).replace(/</g,'\\u003c');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+copy.outerHTML],{type:'text/html'}));
@@ -131,6 +257,88 @@ $('save').onclick=()=>{
 };
 $('box').onclick=()=>$('box').close();
 addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+render();
+</script>
+<script id="extra" type="application/json">{"growth":[],"family":[],"sealed":{}}</script>
+<script>
+let extra=JSON.parse($('extra').textContent), pending=null, recorder=null;
+const touch=()=>{dirty=true;render()};
+const dataURL=f=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(f)});
+function remover(box,list,item){const b=el('button','حذف',box);b.className='del';b.onclick=()=>{if(b.dataset.s){list.splice(list.indexOf(item),1);touch()}else{b.dataset.s=1;b.textContent='تأكيد الحذف'}}}
+
+$('cover').hidden=false;
+$('ctitle').textContent=$('name').value;
+$('openBook').onclick=()=>{const c=$('cover');c.classList.add('go');setTimeout(()=>c.classList.add('zoom'),1100);setTimeout(()=>c.hidden=true,3100)};
+
+$('sound').onchange=async()=>{const f=$('sound').files[0];if(f)pending=await dataURL(f)};
+$('rec').onclick=async()=>{
+  if(recorder){recorder.stop();return}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true}),parts=[];
+    recorder=new MediaRecorder(stream);
+    recorder.ondataavailable=e=>parts.push(e.data);
+    recorder.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());pending=await dataURL(new Blob(parts,{type:recorder.mimeType}));recorder=null;$('rec').textContent='اتسجل، دوس لو عايز تعيده'};
+    recorder.start();$('rec').textContent='بيسجل... دوس للإيقاف';
+  }catch{$('rec').textContent='المايك مش متاح، ارفع ملف صوت'}
+};
+
+const base=render;
+render=function(){
+  base();
+  const birth=$('birth').value;let last;
+  [...$('grid').querySelectorAll('.card')].forEach((c,i)=>{
+    const m=memories[i];let g=m.date.slice(0,4),label='سنة '+g;
+    if(birth){
+      let y=g-birth.slice(0,4)-(m.date.slice(5)<birth.slice(5)?1:0);
+      if(m.date<birth){g='pre';label='قبل ما تيجي'}else{g=y;label=y?'من عمر '+y+' سنة':'أول سنة'}
+    }
+    if(g!==last){const h=document.createElement('h3');h.className='year';h.textContent=label;c.before(h);last=g}
+    if(m.audio){const a=el('audio','',c);a.controls=true;a.src=m.audio}
+  });
+  $('firsts').textContent='';
+  ['أول ابتسامة','أول سنة','أول سنّة','أول كلمة','أول خطوة','أول يوم حضانة'].forEach(t=>{
+    const has=memories.some(m=>m.title.trim()===t),b=el('button',has?'✓ '+t:t,$('firsts'));
+    b.className=has?'done':'ghost';
+    b.onclick=()=>{if(has)return;reset();$('title').value=t;$('form').classList.add('open');$('form').scrollIntoView()};
+  });
+  const ch=$('chart');ch.textContent='';
+  const list=extra.growth.sort((a,b)=>a.d.localeCompare(b.d));
+  if(list.length){
+    const n=list.length,max=Math.max(...list.map(x=>x.h)),ns='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 600 230');svg.setAttribute('width','100%');ch.append(svg);
+    const add=(tag,at,text)=>{const e=document.createElementNS(ns,tag);for(const k in at)e.setAttribute(k,at[k]);if(text)e.textContent=text;svg.append(e)};
+    const step=560/Math.max(n,6);
+    list.forEach((x,i)=>{
+      const h=x.h/max*160,px=580-(i+1)*step;
+      add('rect',{x:px+step*.2,y:190-h,width:step*.6,height:h,rx:8,fill:'#9fd8ff'});
+      add('text',{x:px+step/2,y:182-h,'text-anchor':'middle'},x.h+' سم');
+      add('text',{x:px+step/2,y:208,'text-anchor':'middle'},x.d.slice(0,7));
+      if(x.w)add('text',{x:px+step/2,y:224,'text-anchor':'middle'},x.w+' كجم');
+    });
+    const row=el('div','',ch);row.className='row';
+    list.forEach(x=>{const s=el('span',x.d+' ',row);remover(s,extra.growth,x)});
+  }
+  $('family').textContent='';
+  extra.family.forEach(f=>{const d=el('div','',$('family'));d.className='note';if(f.p)el('img','',d).src=f.p;el('h3',f.n,d);el('p',f.t,d);remover(d,extra.family,f)});
+  $('sealed').querySelectorAll('div').forEach(d=>d.remove());
+  [10,18].forEach(n=>{
+    const box=el('div','',$('sealed')),open=birth?(+birth.slice(0,4)+n)+birth.slice(4):'';
+    const locked=!open||new Date().toLocaleDateString('en-CA')<open;
+    const b=el('button','✉ تتفتح في عيد ميلادك الـ'+n+(open?' ('+open+')':''),box);b.className='ghost';
+    const t=el('textarea','',box);t.rows=5;t.hidden=true;t.value=extra.sealed[n]||'';t.setAttribute('aria-label','رسالة '+n);
+    if(locked)t.className='locked';
+    t.oninput=()=>{extra.sealed[n]=t.value;dirty=true};
+    b.onclick=()=>{if(locked&&!b.dataset.s){b.dataset.s=1;b.textContent='لسه بدري يا ريان! لو إنت بابا دوس تاني';return}t.hidden=!t.hidden};
+  });
+};
+
+$('gadd').onclick=()=>{const d=$('gd').value,h=+$('gh').value;if(!d||h<=0)return;extra.growth.push({d,h,w:$('gw').value});$('gh').value=$('gw').value='';touch()};
+$('fadd').onclick=async()=>{
+  const n=$('fn').value.trim(),t=$('ft').value.trim(),f=$('fp').files[0];if(!n||!t)return;
+  let p='';try{if(f)p=await shrink(f)}catch{}
+  extra.family.push({n,t,p});$('fn').value=$('ft').value=$('fp').value='';touch();
+};
+$('save').addEventListener('click',()=>$('extra').textContent=JSON.stringify(extra).replace(/</g,'\\u003c'),true);
 render();
 </script>
 </body>
